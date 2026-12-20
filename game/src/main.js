@@ -216,6 +216,38 @@ function stageShot(name) {
     game.survivors = 0;
     game.score = 5210; game.combo = 5; game.timeLeft = 118;
     game.message = { text: 'Strip lights in sight', sub: 'Slow, level, gentle — bring her home', until: 1e9 };
+  } else if (name === 'brief') {
+    setupMission(game, 3);
+    game.screen = 'brief';
+    game.plane.x = -900; game.plane.y = -1500; game.plane.alt = 340;
+    game.plane.heading = 0.72; game.plane.bank = 0.30; game.plane.speed = 84;
+  } else if (name === 'results') {
+    setupMission(game, 3);
+    game.objectives.forEach((obj) => { obj.done = true; });
+    game.objectiveIndex = game.objectives.length;
+    game.score = 6840; game.combo = 6; game.survivors = 2;
+    game.stats = {
+      rings: 2, ringsPerfect: 1, podsDropped: 1, podsGood: 1, rescues: 1,
+      maxCombo: 6, landing: { kind: 'greased', speed: 47, onStrip: true, onWater: false },
+    };
+    game.result = {
+      success: true, headline: 'Greased it on', detail: 'Storm line flown, yacht crew safe',
+      grade: 'S', gradeWord: 'Harbour legend',
+      lines: [
+        ['Objectives', '5 / 5'],
+        ['Rings threaded', '2 (1 dead centre)'],
+        ['Pods on target', '1 / 1'],
+        ['Souls rescued', '2'],
+        ['Landing', 'greased · 91 kt · on the strip'],
+        ['Time bonus', '+420'],
+        ['Fuel bonus', '+260'],
+        ['Hull bonus', '+380'],
+        ['Best combo', '×6'],
+      ],
+    };
+    game.screen = 'results';
+    game.plane.x = -900; game.plane.y = -1500; game.plane.alt = 340;
+    game.plane.heading = 0.72; game.plane.bank = 0.30; game.plane.speed = 84;
   } else if (name === 'board') {
     game.unlocked = MISSIONS.length - 1;
     game.best = {
