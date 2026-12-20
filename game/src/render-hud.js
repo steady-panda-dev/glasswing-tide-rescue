@@ -560,29 +560,29 @@ export function drawResults(ctx, view, game) {
   ctx.fillStyle = 'rgba(5,14,24,0.42)';
   ctx.fillRect(0, 0, w, h);
   ctx.restore();
-  const bw = Math.min(620, w * 0.88), bh = Math.min(500, h * 0.74);
-  const x = (w - bw) / 2, y = (h - bh) / 2 - 24;
+  const bw = Math.min(620, w * 0.88), bh = Math.min(566, h * 0.88);
+  const x = (w - bw) / 2, y = Math.max(18, (h - bh) / 2 - 18);
   panel(ctx, x, y, bw, bh, 20);
-  text(ctx, result.success ? 'MISSION COMPLETE' : 'MISSION OVER', w / 2, y + 44, 15, result.success ? MINT : RED, 'center', 800);
-  text(ctx, result.headline, w / 2, y + 86, 30, INK, 'center', 900);
+  text(ctx, result.success ? 'MISSION COMPLETE' : 'MISSION OVER', w / 2, y + 38, 15, result.success ? MINT : RED, 'center', 800);
+  text(ctx, result.headline, w / 2, y + 76, 30, INK, 'center', 900);
   // Grade medallion.
-  const gx = w / 2, gy = y + 168;
+  const gx = w / 2, gy = y + 142;
   ctx.save();
   ctx.fillStyle = result.success ? 'rgba(255,214,110,0.16)' : 'rgba(255,106,94,0.14)';
   ctx.strokeStyle = result.success ? AMBER : RED;
   ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(gx, gy, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(gx, gy, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.restore();
-  text(ctx, result.grade, gx, gy + 2, 58, result.success ? AMBER : RED, 'center', 900);
-  text(ctx, result.gradeWord, gx, gy + 78, 15, DIM, 'center', 600);
+  text(ctx, result.grade, gx, gy + 2, 48, result.success ? AMBER : RED, 'center', 900);
+  text(ctx, result.gradeWord, gx, gy + 64, 15, DIM, 'center', 600);
 
-  let ly = y + 282;
+  let ly = y + 238;
   for (const [label, value] of result.lines) {
-    text(ctx, label, x + 64, ly, 15.5, DIM, 'left', 600);
-    text(ctx, value, x + bw - 64, ly, 15.5, INK, 'right', 800);
-    ly += 29;
+    text(ctx, label, x + 64, ly, 14.5, DIM, 'left', 600);
+    text(ctx, value, x + bw - 64, ly, 14.5, INK, 'right', 800);
+    ly += 24;
   }
-  text(ctx, `SCORE  ${game.score}`, w / 2, ly + 14, 24, AMBER, 'center', 900);
+  text(ctx, `SCORE  ${game.score}`, w / 2, ly + 8, 23, AMBER, 'center', 900);
   const next = result.success && game.missionIndex < MISSIONS.length - 1;
   text(ctx, next ? 'Enter — next mission · R — fly again · Q — board'
     : 'Enter / R — fly again · Q — mission board',
