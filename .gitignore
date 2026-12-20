@@ -1,0 +1,6 @@
+out/
+output/
+dossier.json
+*.tgz
+transcripts/
+.DS_Store
