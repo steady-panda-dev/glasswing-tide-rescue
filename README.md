@@ -33,7 +33,7 @@ Node 22.18 or later. The game itself is plain static files under `game/` — no 
 - Procedural sound only: engine, wind, sea, chimes, alarms and a harbour tune, all synthesised in `game/src/audio.js`
 - Source split by job: `config.js` (missions), `world.js` (terrain), `flight-model.js`, `input.js`, `audio.js`, `render-sky.js`, `render-world.js`, `render-aircraft.js`, `render-hud.js`, `game.js` (rules), `main.js` (loop and camera)
 
-Screenshots in `screenshots/` are real renders of the game's own code (`?shot=cover|storm|landing|board` stages each scene).
+Screenshots in `screenshots/` are real renders of the game's own code (`?shot=cover|storm|landing|results` stages each scene; `?shot=brief|board` shows the briefing and mission board).
 
 ---
 
